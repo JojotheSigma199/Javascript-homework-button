@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container" id="Division">
+        
+        <p>Click the button to see some JavaScript magic.</p>
+        
+         <h1 id="counterDisplay" >Count: 0</h1>
+        <button id="clickButton" onmouseover="counterDisplay.textContent = 'Count: ' + count" onmouseout="resetHeading()">Click Me</button>
+    </div>
+    <script>
+        function changeHeading() {
+        document.getElementById("counterDisplay").textContent = "Count: 0";
+        }
+        function resetHeading() {
+            document.getElementById("counterDisplay").textContent = "Hello world!";
+        }
+        let count= 0;
+        const counterDisplay = document.getElementById('counterDisplay');
+        const clickButton = document.getElementById('clickButton');
+        
+        clickButton.addEventListener('click',function () {
+        count++;
+        counterDisplay.textContent = 'Count: ' + count;
+        });
+        const button =  document.getElementById("button")
+        const box =  document.getElementById("Division")
+
+        clickButton.addEventListener('click' ,function () {
+        const color = '#' + Math.floor(Math.random()*16777215).toString(16);
+        box.style.background = color;
+        } );
+    </script>
+</body>
+
+</html>
